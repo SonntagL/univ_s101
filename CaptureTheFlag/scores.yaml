@@ -1,0 +1,7 @@
+scores:
+  - pseudo: Alice
+    nbCoups: 18
+    niveau: niveau1.yaml
+  - pseudo: Bob
+    nbCoups: 24
+    niveau: niveau1.yaml
