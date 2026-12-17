@@ -94,11 +94,20 @@ void choixMode(){
     std::cout <<std::endl;
     std::cin >> choix;
     clearScreen();
-    if (choix == 1){
+    switch(choix){
+    case 1:
+        modeAleatoire();
+    case 2:
+        modeAlleRetour();
+    default:
+        std::cout << "Ceci n'est pas un choix valide.";
+    }
+
+    /*if (choix == 1){      //échangé pour un switch-case
         modeAleatoire();
     }
     else if(choix == 2){
         modeAlleRetour();
-    }
+    }*/
 
 }
