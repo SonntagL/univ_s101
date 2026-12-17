@@ -1,0 +1,4 @@
+cout << "Fichier de config '.yaml' : " ;
+cin >> pathConfig;
+chargerConfigYAML(pathConfig);
+
