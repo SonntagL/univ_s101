@@ -43,14 +43,28 @@ void ppalAlleRetour(matrice2D & mat, position & pos) {
     afficheMatrice2D(mat);
     std::cout << "Bravo ! Sortie atteinte en " << nbCoup << " coups." << std::endl;
 }
+void ppalModeVersus(matrice2D & mat, position & pos1, position & pos2){
+    ushort nbCoup1 = 0;
+    ushort nbCoup2 = 0;
+
+    pos1 = {1,0};
+    pos2 = {3,0};
+    while (pos1.ordonnee < mat.size() - 1 && pos2.ordonnee < mat.size() -1) {
+        clearScreen();
+        afficheMatrice2D(mat);
+        bougeJetonModeVersus(mat,pos1,pos2,nbCoup1,nbCoup2);
+
+    }
+    clearScreen();
+    afficheMatrice2D(mat);
+    std::cout << "Bravo ! Le joueur1 est sortie le premier " << nbCoup1 << " coups." << std::endl;
+}
 
 
 void modeAlleRetour(){
     position pos;
-    pos = {1,1};
     matrice2D labyrinthe;
     genererLabyrinthe(labyrinthe, 15, 15);
-    afficheMatrice2D(labyrinthe);
     ppalAlleRetour(labyrinthe,pos);
 }
 void modeAleatoire(){
@@ -79,10 +93,16 @@ void modeAleatoire(){
 
     matrice2D labyrinthe;
     genererLabyrinthe(labyrinthe, nbLignes, nbColonnes);
-    afficheMatrice2D(labyrinthe);
     ppal(labyrinthe,pos);
 }
 
+void modeVersus(){
+    position pos1;
+    position pos2;
+    matrice2D labyrinthe;
+    genererLabyrinthe2J(labyrinthe, 31, 31);
+    ppalModeVersus(labyrinthe,pos1,pos2);
+}
 
 void choixMode(){
     unsigned choix;
@@ -91,23 +111,17 @@ void choixMode(){
     couleur(kReset);
     std::cout << "1 : Aleatoire : choisissez le nombre de ligne et colonnes pour générer un labyrinthe aléatoire" << std::endl;
     std::cout << "2 : Allé-Retour : le joueur doit atteindre le drapeau et revenir à sa position inititiale dans un labyrinthe 15 par 15" << std::endl;
+     std::cout << "3 : Versus : deux joueurs dans le même labyrinthe, le premier à trouver la sortie est le gagnant"<< std::endl;
     std::cout <<std::endl;
     std::cin >> choix;
     clearScreen();
-    switch(choix){
-    case 1:
-        modeAleatoire();
-    case 2:
-        modeAlleRetour();
-    default:
-        std::cout << "Ceci n'est pas un choix valide.";
-    }
-
-    /*if (choix == 1){      //échangé pour un switch-case
+    if (choix == 1){
         modeAleatoire();
     }
     else if(choix == 2){
         modeAlleRetour();
-    }*/
-
-}
+    }
+   else if (choix == 3){
+    modeVersus();
+    }
+ }

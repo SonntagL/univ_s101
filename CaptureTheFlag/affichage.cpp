@@ -12,7 +12,6 @@ void afficheMatrice2D (const matrice2D & mat){
                 couleur(kRouge);
                 std::cout << mat[i][j];
                 couleur(kReset);
-                couleur(kNoir);
                 std::cout << '|';
             }
             else if (mat[i][j] == kMur){
@@ -21,13 +20,20 @@ void afficheMatrice2D (const matrice2D & mat){
                 couleur(kNoir);
                 std::cout << '|';
             }
+            else if(mat[i][j] == symboleJoueur2) {
+                couleur(kCyan);
+                std::cout << mat[i][j];
+                couleur(kReset);
+                std::cout << '|';
+            }
+
 
             else if (mat[i][j] == kSymboleArrive){
                 couleur(kReset);
                 couleur(kBleu);
                 std::cout << 'S';
                 couleur(kMagenta);
-                couleur(kNoir);
+                couleur(kReset);
                 std::cout<< '|';
 
             }

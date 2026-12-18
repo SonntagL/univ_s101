@@ -13,6 +13,7 @@ const std::map<std::string, char> kConfigDefaut = {
     {"symboleDrapeau", kMur}
 };
 
+
 const unsigned kReset   (0);
 const unsigned kNoir    (30);
 const unsigned kRouge   (31);
@@ -23,7 +24,8 @@ const unsigned kMagenta (35);
 const unsigned kCyan    (36);
 
 
-const char symboleJoueur  = kSymboleJoueur1;
+const char symboleJoueur1  = kSymboleJoueur1;
+const char symboleJoueur2 = kSymboleJoueur2;
 const char symboleDrapeau = kSymboleArrive;
 const char symboleMur     = kMur;
 const char symboleVide    = kVide;

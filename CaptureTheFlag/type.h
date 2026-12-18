@@ -11,8 +11,12 @@
 struct parametres {
     char kToucheHautDefaut   = 'z';   // ex: 'z'
     char kToucheBasDefaut    = 's';    // ex: 's'
-    char kToucheGaucheDefaut = 'a'; // ex: 'a'
-    char kToucheDroiteDefaut = 'e'; // ex: 'e'
+    char kToucheGaucheDefaut = 'q'; // ex: 'a'
+    char kToucheDroiteDefaut = 'd'; // ex: 'e'
+    char kToucheHautDefaut2   = 'i';   // ex: 'z'
+    char kToucheBasDefaut2    = 'k';    // ex: 's'
+    char kToucheGaucheDefaut2 = 'j'; // ex: 'a'
+    char kToucheDroiteDefaut2 = 'l';
 };
 const char kSymboleJoueur1 = 'X';
 const char kSymboleJoueur2 = 'Y';
