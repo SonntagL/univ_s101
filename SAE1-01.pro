@@ -9,6 +9,7 @@ SOURCES += \
         alleretour.cpp \
         chemin.cpp \
         jeu.cpp \
+        journuit.cpp \
         labyrinthe.cpp \
         main.cpp \
         modejeu.cpp \
@@ -22,6 +23,7 @@ HEADERS += \
     chemin.h \
     constantes.h \
     jeu.h \
+    journuit.h \
     labyrinthe.h \
     modejeu.h \
     scores.h \

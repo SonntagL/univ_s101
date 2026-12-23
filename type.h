@@ -2,12 +2,12 @@
 #define TYPE_H
 #include <iostream>
 #include <vector>
-#include <termios.h>
-#include <unistd.h>
+// #include <termios.h>
+// #include <unistd.h>
 #include <stack>
 #include <random>
 #include <algorithm>
-
+using ushort = unsigned short;
 struct parametres {
     char kToucheHautDefaut   = 'z';   // ex: 'z'
     char kToucheBasDefaut    = 's';    // ex: 's'

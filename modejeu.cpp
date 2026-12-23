@@ -10,6 +10,7 @@
 #include "aleatoire.h"
 #include "versus.h"
 #include "alleretour.h"
+#include "journuit.h"
 
 
 
@@ -17,11 +18,12 @@
 void choixMode(){
     unsigned choix;
     couleur(kRouge);
-    std::cout << "Modes de jeu disponible : "<< std::endl;
+    std::cout << "Modes de jeu disponible: "<< std::endl;
     couleur(kReset);
     std::cout << "1 : Aleatoire : choisissez le nombre de ligne et colonnes pour générer un labyrinthe aléatoire" << std::endl;
     std::cout << "2 : Allé-Retour : le joueur doit atteindre le drapeau et revenir à sa position inititiale dans un labyrinthe 15 par 15" << std::endl;
-     std::cout << "3 : Versus : deux joueurs dans le même labyrinthe, le premier à trouver la sortie est le gagnant"<< std::endl;
+    std::cout << "3 : Versus : deux joueurs dans le même labyrinthe, le premier à trouver la sortie est le gagnant"<< std::endl;
+    std::cout << "4 : JourNuit : Visilbité restreinte"<< std::endl;
     std::cout <<std::endl;
     std::cin >> choix;
     clearScreen();
@@ -33,5 +35,8 @@ void choixMode(){
     }
    else if (choix == 3){
         ppalModeVersus();
+    }
+    else if(choix == 4){
+        ppalJourNuit();
     }
  }

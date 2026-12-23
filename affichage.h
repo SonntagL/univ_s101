@@ -6,6 +6,7 @@
 
 void afficheMatrice2D (const matrice2D & mat);
 
+void afficheMatrice2DJour (const matrice2D & mat, unsigned & vision);
 
 void couleur (const unsigned & coul);
 
