@@ -1,77 +1,71 @@
-vector<position> cheminPlusCourt(matrice2D& mat, position & joueur, position & garde, vector<position> cheminPos, string direction, position pos) {
-    
+#include <algorithm>
+
+vector<position> cheminPlusCourt(matrice2D& mat, position & joueur, position & garde, vector<position> cheminPos, position pos) {
+
     //fonction récursive pour trouver le chemin le plus court entre un garde et le joueur dans un labyrinthe contenant des murs '#'
-    //pour utiliser la fonction, il faut utilsier 
-    //mat = le labyrinthe, joueur = position du joueur, garde = position du garde, 
-    //cheminPos = un vecteur de positions (vide comme valeur par défaut)
-    //direction = la direction du dernier déplacement ("" par défaut)
-    //pos = la position actuelle dans l'algo de recherche (garde par défaut)
+    //mat = le labyrinthe, joueur = position du joueur, garde = position du garde,
+    //cheminPos = un vecteur de positions contenant le garde au premier appel : {garde}
+    //pos = la position actuelle dans l'algo de recherche (garde au premier appel)
 
     //si on a trouvé un chemin menant au joueur on le renvoie
-    if (cheminPos[cheminPos.size()-1] == joueur) return cheminPos;
-
-    //{0,0} que j'ai défini comme valeur pour dire que c'est un cul de sac
-    //si c'est un cul de sac on peut plus avancer donc on renvoie notre chemin
-    if (cheminPos[cheminPos.size()-1].abscisse == 0
-        && cheminPos[cheminPos.size()-1].ordonnee == 0) return cheminPos;
+    if (cheminPos.back() == joueur) return cheminPos;
 
     //on créer un vecteur pour chaque chemin possible (les 4 directions)
     vector<position> cheminPosGauche = cheminPos;
     vector<position> cheminPosDroite = cheminPos;
     vector<position> cheminPosHaut = cheminPos;
     vector<position> cheminPosBas = cheminPos;
+    
+    //on vérifie que la case n'est pas déjà dans le chemin
+    //sinon on recommence l'algorithme dans cette direction 
 
-    //si on ne vient pas de la gauche (dernier déplacement vers la droite) :
-    //on appelle récusivement la fonction pour créer le vecteur qui ira vers la gauche
-    if (mat[pos.ordonnee][pos.abscisse -1] != '#' && direction != "droite") {
+    //chemin vers la gauche
+    position gauche = {pos.abscisse - 1, pos.ordonnee};
+    if (mat[gauche.ordonnee][gauche.abscisse] != '#'
+        && find(cheminPos.begin(), cheminPos.end(), gauche) == cheminPos.end()) {
 
-        position gauche = {pos.abscisse -1 ,pos.ordonnee};
         cheminPosGauche.push_back(gauche);
-        cheminPosGauche = cheminPlusCourt(mat, joueur, garde, cheminPosGauche, "gauche", gauche);
+        cheminPosGauche = cheminPlusCourt(mat, joueur, garde, cheminPosGauche, gauche);
     }
 
-    //de meme si on vient pas de la gauche on crée le veceur qui ira à droite
-    if (mat[pos.ordonnee][pos.abscisse +1] != '#' && direction != "gauche") {
+    //chemin vers la droite
+    position droite = {pos.abscisse + 1, pos.ordonnee};
+    if (mat[droite.ordonnee][droite.abscisse] != '#'
+        && find(cheminPos.begin(), cheminPos.end(), droite) == cheminPos.end()) {
 
-        position droite = {pos.abscisse +1 ,pos.ordonnee};
         cheminPosDroite.push_back(droite);
-        cheminPosDroite = cheminPlusCourt(mat, joueur, garde, cheminPosDroite, "droite", droite);
+        cheminPosDroite = cheminPlusCourt(mat, joueur, garde, cheminPosDroite, droite);
     }
 
-    //de meme si on vient pas du bas on crée le veceur qui ira en haut
-    if (mat[pos.ordonnee -1][pos.abscisse] != '#' && direction != "bas") {
+    //chemin vers le haut
+    position haut = {pos.abscisse, pos.ordonnee - 1};
+    if (mat[haut.ordonnee][haut.abscisse] != '#'
+        && find(cheminPos.begin(), cheminPos.end(), haut) == cheminPos.end()) {
 
-        position haut = {pos.abscisse ,pos.ordonnee -1};
         cheminPosHaut.push_back(haut);
-        cheminPosHaut = cheminPlusCourt(mat, joueur, garde, cheminPosHaut, "haut", haut);
+        cheminPosHaut = cheminPlusCourt(mat, joueur, garde, cheminPosHaut, haut);
     }
 
-    //de meme si on vient pas du haut on crée le veceur qui ira en bas
-    if (mat[pos.ordonnee +1][pos.abscisse] != '#' && direction != "haut") {
+    //chemin vers le bas
+    position bas = {pos.abscisse, pos.ordonnee + 1};
+    if (mat[bas.ordonnee][bas.abscisse] != '#'
+        && find(cheminPos.begin(), cheminPos.end(), bas) == cheminPos.end()) {
 
-        position bas = {pos.abscisse, pos.ordonnee +1};
         cheminPosBas.push_back(bas);
-        cheminPosBas = cheminPlusCourt(mat, joueur, garde, cheminPosBas, "bas", bas);
+        cheminPosBas = cheminPlusCourt(mat, joueur, garde, cheminPosBas, bas);
     }
 
-    //initialisation de la liste qui servira à comparer toutes les listes listes et renvoyer le chemin le plus court
+    //initialisation de la liste qui servira à comparer toutes les listes et renvoyer le chemin le plus court
     vector<vector<position>> cheminsListe;
 
-    //si on a trouver le joueur on l'ajouter dans la liste de comparaison
-    if (cheminPosGauche[cheminPosGauche.size() -1] == joueur)
-        cheminsListe.push_back(cheminPosGauche);
+    //si on a trouvé le joueur on ajoute le chemin dans la liste de comparaison
+    if (cheminPosGauche.back() == joueur) cheminsListe.push_back(cheminPosGauche);
+    if (cheminPosDroite.back() == joueur) cheminsListe.push_back(cheminPosDroite);
+    if (cheminPosHaut.back() == joueur) cheminsListe.push_back(cheminPosHaut);
+    if (cheminPosBas.back() == joueur) cheminsListe.push_back(cheminPosBas);
 
-    if (cheminPosGauche[cheminPosDroite.size() -1] == joueur)
-        cheminsListe.push_back(cheminPosDroite);
-
-    if (cheminPosGauche[cheminPosHaut.size() -1] == joueur)
-        cheminsListe.push_back(cheminPosHaut);
-
-    if (cheminPosGauche[cheminPosBas.size() -1] == joueur)
-        cheminsListe.push_back(cheminPosBas);
-
-    //si aucuns des chemins ne mène au joueur on rajoute la valeur {0,0} (valeur d'un mur donc aucuns risques)
-    //cette valeur va signifier au dessus que c'est un cul de sac donc on le renvoie directement
+    //si aucun des chemins ne mène au joueur on rajoute la valeur {0,0} (valeur d'un mur donc aucun risque)
+    //cette valeur signifie au niveau au-dessus que c'est un cul de sac
     if (cheminsListe.size() == 0){
         position final = {0,0};
         cheminPos.push_back(final);
@@ -81,8 +75,8 @@ vector<position> cheminPlusCourt(matrice2D& mat, position & joueur, position & g
     unsigned indiceListePlusPetite = 0;
 
     //on compare les différents chemins qui mènent au joueur et on renovoie le chemin le plus court
-    for (unsigned i (0); i < cheminsListe.size(); ++i){
-        if (cheminsListe[i].size() < indiceListePlusPetite){
+    for (unsigned i = 1; i < cheminsListe.size(); ++i){
+        if (cheminsListe[i].size() < cheminsListe[indiceListePlusPetite].size()){
             indiceListePlusPetite = i;
         }
     }
