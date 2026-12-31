@@ -1,0 +1,11 @@
+toucheHaut:o
+toucheBas:l
+toucheDroite:k
+toucheGauche:m
+symboleJoueur1:1
+symboleArrivee:X
+symboleMur:O
+symboleChemin:-
+couleurJoueur:kJaune
+couleurDrapeau:kVert
+couleurMur:kRouge
